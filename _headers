@@ -1,0 +1,21 @@
+# Заголовки Netlify (копіюються в dist/ скриптом prepare-dist.mjs)
+# Безпека — розділ «Best Practices» у Lighthouse
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Кешування статики — «Serve static assets with an efficient cache policy»
+/assets/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/gallery/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/css/*
+  Cache-Control: public, max-age=86400
+/assets/js/*
+  Cache-Control: public, max-age=86400
+/custom-styles.css
+  Cache-Control: public, max-age=86400

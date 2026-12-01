@@ -87,7 +87,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.dataset.index = String(i);
-          btn.className = 'quiz-option flex min-h-11 w-full items-center gap-2 rounded-lg border border-surface-2 bg-ink p-2.5 text-left text-xs transition-colors hover:border-brand';
+          btn.className = 'quiz-option flex min-h-12 w-full items-center gap-2 rounded-lg border border-surface-2 bg-ink p-2.5 text-left text-xs transition-colors hover:border-brand';
           const letter = document.createElement('b');
           letter.className = 'quiz-letter inline-grid size-5 shrink-0 place-items-center rounded bg-surface-2';
           letter.textContent = LETTERS[i];

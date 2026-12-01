@@ -13,3 +13,8 @@ node_modules/
 
 # архіви
 *.zip
+
+# збірка та залежності
+dist/
+node_modules/
+package-lock.json.bak

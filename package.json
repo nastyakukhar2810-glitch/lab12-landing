@@ -1,0 +1,19 @@
+{
+  "name": "ukrmovych-landing",
+  "version": "12.0.0",
+  "private": true,
+  "description": "Лендинг UkrMovych — ЛР №12: аудит Lighthouse, оптимізація, CI/CD, QR-генератор",
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o assets/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i src/input.css -o assets/css/tailwind.css --watch",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/prepare-dist.mjs",
+    "ci": "npm run check && npm run build",
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

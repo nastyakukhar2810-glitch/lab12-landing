@@ -1,0 +1,62 @@
+# CI/CD: перевірка → збірка → автоматичний деплой на Netlify після кожного push у main.
+# Потрібні секрети репозиторію (Settings → Secrets and variables → Actions):
+#   NETLIFY_AUTH_TOKEN — персональний токен (Netlify → User settings → Applications → Personal access tokens)
+#   NETLIFY_SITE_ID    — Site ID (Netlify → Site configuration → Site details)
+name: CI/CD — Netlify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Перевірка (CI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Перевірка HTML, посилань і JS
+        run: node scripts/check.mjs
+      - name: Збірка dist/
+        run: node scripts/prepare-dist.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 7
+
+  deploy:
+    name: Деплой на Netlify (CD)
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Деплой у production
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx --yes netlify-cli@latest deploy \
+            --dir=dist \
+            --prod \
+            --message "GitHub Actions: ${{ github.sha }}"

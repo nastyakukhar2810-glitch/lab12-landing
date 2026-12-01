@@ -1,0 +1,47 @@
+/* Вхідний файл Tailwind CSS v4: токени дизайну (@theme) + підключення утиліт.
+   Збірка: npm run build:css  →  assets/css/tailwind.css (мініфікований, лише використані класи).
+   Замінює <script src="https://cdn.tailwindcss.com"> (JIT у браузері, ~350 КБ JS, блокує рендер). */
+@import "tailwindcss" source(none);
+
+/* де Tailwind шукає назви класів */
+@source "../*.html";
+@source "../assets/js/*.js";
+
+@theme {
+  --color-brand: #FF7A00;
+  --color-brand-hover: #FF9533;
+  --color-brand-pressed: #D66600;
+  --color-ink: #12181E;
+  --color-surface: #1C242D;
+  --color-surface-2: #252F3A;
+  --color-muted: #94A3B8;
+  --color-focus: #3B82F6;
+  --color-success: #00C853;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 6.5vw, 4.5rem);
+  --text-display--line-height: 1.1;
+  --text-h2: clamp(1.75rem, 4vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+
+  --shadow-hard: 4px 4px 0 #000;
+  --shadow-hard-lg: 6px 6px 0 #000;
+  --shadow-hard-sm: 2px 2px 0 #000;
+}
+
+/* Сумісність зі звичною поведінкою Tailwind v3 (див. Upgrade guide v4) */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
