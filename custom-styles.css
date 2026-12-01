@@ -140,3 +140,28 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
 /* ===== QR-код оплати (генерується assets/js/qr.js) ===== */
 [data-qr-target] canvas { display: none; }
 [data-qr-target] img { display: block; width: 100%; height: auto; }
+
+/* ===== ЛР №12: SVG-іконки зі спрайта (замість Font Awesome) ===== */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
+/* ===== ЛР №12: флешкартки (раніше — інлайн <style> в index.html) =====
+   3D-переворот. Обидві грані лежать в одній клітинці grid, тому висота — по вищій грані */
+.flip-card { perspective: 1200px; transition: transform .3s ease; }
+.flip-card:hover { transform: translateY(-4px); }
+.flip-card:hover .flip-face { box-shadow: 6px 6px 0 #000; }
+.flip-inner { display: grid; height: 100%; transition: transform .6s ease; transform-style: preserve-3d; }
+.flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* ===== ЛР №12: слайдер до завантаження swiper.css (CSS підвантажується асинхронно) =====
+   слайди одразу в ряд — без «стрибка» верстки (CLS) */
+.reviews-swiper:not(.swiper-initialized) .swiper-wrapper { display: flex; }
+.reviews-swiper:not(.swiper-initialized) .swiper-slide { flex: none; }

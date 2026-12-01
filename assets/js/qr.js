@@ -26,6 +26,8 @@
           colorLight: '#FFFFFF',
           correctLevel: window.QRCode.CorrectLevel.M,
         });
+        // qrcodejs створює <img> без alt: опис дає контейнер із role="img", тому картинка — декоративна
+        box.querySelectorAll('img').forEach((img) => img.setAttribute('alt', ''));
         box.setAttribute('role', 'img');
         box.setAttribute('aria-label', 'QR-код: сторінка оплати доступу');
         box.title = url;

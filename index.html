@@ -5,88 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UkrMovych — +1 бал на НМТ за 20 секунд щодня</title>
   <meta name="description" content="Розумний тренажер із персоналізованими лайфхаками та інтервальним повторенням. Твій репетитор у кишені 24/7.">
-  <link rel="icon" href="assets/images/logo.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="UkrMovych">
+  <meta property="og:title" content="UkrMovych — +1 бал на НМТ за 20 секунд щодня">
+  <meta property="og:description" content="Розумний тренажер із персоналізованими лайфхаками та інтервальним повторенням. Твій репетитор у кишені 24/7.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/images/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#12181E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: { DEFAULT: '#FF7A00', hover: '#FF9533', pressed: '#D66600' },
-            ink: '#12181E',
-            surface: { DEFAULT: '#1C242D', 2: '#252F3A' },
-            muted: '#94A3B8',
-            focus: '#3B82F6',
-            success: '#00C853'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          },
-          fontSize: {
-            display: ['clamp(2.5rem, 6.5vw, 4.5rem)', { lineHeight: '1.1' }],
-            h2: ['clamp(1.75rem, 4vw, 2.5rem)', { lineHeight: '1.15' }]
-          },
-          boxShadow: {
-            hard: '4px 4px 0 #000',
-            'hard-lg': '6px 6px 0 #000',
-            'hard-sm': '2px 2px 0 #000'
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/tailwind.css">
   <!-- ЛР №10: стилі плагінів (CDN) — у <head>, до відмальовування слайдера й галереї, щоб уникнути FOUC -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  </noscript>
   <!-- Користувацькі стилі: токени, складні фони, псевдоелементи -->
   <link rel="stylesheet" href="custom-styles.css">
-  <!-- Флешкартки: 3D-переворот. Обидві грані лежать в одній клітинці grid, тому висота — по вищій грані -->
-  <style>
-    .flip-card { perspective: 1200px; transition: transform .3s ease; }
-    .flip-card:hover { transform: translateY(-4px); }
-    .flip-card:hover .flip-face { box-shadow: 6px 6px 0 #000; }
-    .flip-inner { display: grid; height: 100%; transition: transform .6s ease; transform-style: preserve-3d; }
-    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
-    .flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-    .flip-back { transform: rotateY(180deg); }
-  </style>
 </head>
 <body class="bg-ink font-sans text-base leading-normal text-white antialiased">
+  <!-- icons:start --><svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true" focusable="false"><symbol id="i-arrow-left" viewBox="0 0 448 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></symbol><symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"></path></symbol><symbol id="i-bars" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"></path></symbol><symbol id="i-bolt" viewBox="0 0 448 512"><path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288l111.5 0L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7l-111.5 0L349.4 44.6z"></path></symbol><symbol id="i-calculator" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L64 0zM96 64l192 0c17.7 0 32 14.3 32 32l0 32c0 17.7-14.3 32-32 32L96 160c-17.7 0-32-14.3-32-32l0-32c0-17.7 14.3-32 32-32zm32 160a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM96 352a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM64 416c0-17.7 14.3-32 32-32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0c-17.7 0-32-14.3-32-32zM192 256a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zm64-64a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM288 448a32 32 0 1 1 0-64 32 32 0 1 1 0 64z"></path></symbol><symbol id="i-chart-simple" viewBox="0 0 448 512"><path d="M160 80c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 352c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-352zM0 272c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 160c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48L0 272zM368 96l32 0c26.5 0 48 21.5 48 48l0 288c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48z"></path></symbol><symbol id="i-circle-check" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"></path></symbol><symbol id="i-circle-play" viewBox="0 0 512 512"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9l0 176c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"></path></symbol><symbol id="i-clock" viewBox="0 0 512 512"><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"></path></symbol><symbol id="i-clone" viewBox="0 0 512 512"><path d="M288 448L64 448l0-224 64 0 0-64-64 0c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l224 0c35.3 0 64-28.7 64-64l0-64-64 0 0 64zm-64-96l224 0c35.3 0 64-28.7 64-64l0-224c0-35.3-28.7-64-64-64L224 0c-35.3 0-64 28.7-64 64l0 224c0 35.3 28.7 64 64 64z"></path></symbol><symbol id="i-earth-europe" viewBox="0 0 512 512"><path d="M266.3 48.3L232.5 73.6c-5.4 4-8.5 10.4-8.5 17.1l0 9.1c0 6.8 5.5 12.3 12.3 12.3c2.4 0 4.8-.7 6.8-2.1l41.8-27.9c2-1.3 4.4-2.1 6.8-2.1l1 0c6.2 0 11.3 5.1 11.3 11.3c0 3-1.2 5.9-3.3 8l-19.9 19.9c-5.8 5.8-12.9 10.2-20.7 12.8l-26.5 8.8c-5.8 1.9-9.6 7.3-9.6 13.4c0 3.7-1.5 7.3-4.1 10l-17.9 17.9c-6.4 6.4-9.9 15-9.9 24l0 4.3c0 16.4 13.6 29.7 29.9 29.7c11 0 21.2-6.2 26.1-16l4-8.1c2.4-4.8 7.4-7.9 12.8-7.9c4.5 0 8.7 2.1 11.4 5.7l16.3 21.7c2.1 2.9 5.5 4.5 9.1 4.5c8.4 0 13.9-8.9 10.1-16.4l-1.1-2.3c-3.5-7 0-15.5 7.5-18l21.2-7.1c7.6-2.5 12.7-9.6 12.7-17.6c0-10.3 8.3-18.6 18.6-18.6l29.4 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-20.7 0c-7.2 0-14.2 2.9-19.3 8l-4.7 4.7c-2.1 2.1-3.3 5-3.3 8c0 6.2 5.1 11.3 11.3 11.3l11.3 0c6 0 11.8 2.4 16 6.6l6.5 6.5c1.8 1.8 2.8 4.3 2.8 6.8s-1 5-2.8 6.8l-7.5 7.5C386 262 384 266.9 384 272s2 10 5.7 13.7L408 304c10.2 10.2 24.1 16 38.6 16l7.3 0c6.5-20.2 10-41.7 10-64c0-111.4-87.6-202.4-197.7-207.7zm172 307.9c-3.7-2.6-8.2-4.1-13-4.1c-6 0-11.8-2.4-16-6.6L396 332c-7.7-7.7-18-12-28.9-12c-9.7 0-19.2-3.5-26.6-9.8L314 287.4c-11.6-9.9-26.4-15.4-41.7-15.4l-20.9 0c-12.6 0-25 3.7-35.5 10.7L188.5 301c-17.8 11.9-28.5 31.9-28.5 53.3l0 3.2c0 17 6.7 33.3 18.7 45.3l16 16c8.5 8.5 20 13.3 32 13.3l21.3 0c13.3 0 24 10.7 24 24c0 2.5 .4 5 1.1 7.3c71.3-5.8 132.5-47.6 165.2-107.2zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM187.3 100.7c-6.2-6.2-16.4-6.2-22.6 0l-32 32c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l32-32c6.2-6.2 6.2-16.4 0-22.6z"></path></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path></symbol><symbol id="i-fire" viewBox="0 0 448 512"><path d="M159.3 5.4c7.8-7.3 19.9-7.2 27.7 .1c27.6 25.9 53.5 53.8 77.7 84c11-14.4 23.5-30.1 37-42.9c7.9-7.4 20.1-7.4 28 .1c34.6 33 63.9 76.6 84.5 118c20.3 40.8 33.8 82.5 33.8 111.9C448 404.2 348.2 512 224 512C98.4 512 0 404.1 0 276.5c0-38.4 17.8-85.3 45.4-131.7C73.3 97.7 112.7 48.6 159.3 5.4zM225.7 416c25.3 0 47.7-7 68.8-21c42.1-29.4 53.4-88.2 28.1-134.4c-4.5-9-16-9.6-22.5-2l-25.2 29.3c-6.6 7.6-18.5 7.4-24.7-.5c-16.5-21-46-58.5-62.8-79.8c-6.3-8-18.3-8.1-24.7-.1c-33.8 42.5-50.8 69.3-50.8 99.4C112 375.4 162.6 416 225.7 416z"></path></symbol><symbol id="i-hashtag" viewBox="0 0 448 512"><path d="M181.3 32.4c17.4 2.9 29.2 19.4 26.3 36.8L197.8 128l95.1 0 11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3s29.2 19.4 26.3 36.8L357.8 128l58.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-68.9 0L325.8 320l58.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-68.9 0-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8l9.8-58.7-95.1 0-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8L90.2 384 32 384c-17.7 0-32-14.3-32-32s14.3-32 32-32l68.9 0 21.3-128L64 192c-17.7 0-32-14.3-32-32s14.3-32 32-32l68.9 0 11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3zM187.1 192L165.8 320l95.1 0 21.3-128-95.1 0z"></path></symbol><symbol id="i-images" viewBox="0 0 576 512"><path d="M160 32c-35.3 0-64 28.7-64 64l0 224c0 35.3 28.7 64 64 64l352 0c35.3 0 64-28.7 64-64l0-224c0-35.3-28.7-64-64-64L160 32zM396 138.7l96 144c4.9 7.4 5.4 16.8 1.2 24.6S480.9 320 472 320l-144 0-48 0-80 0c-9.2 0-17.6-5.3-21.6-13.6s-2.9-18.2 2.9-25.4l64-80c4.6-5.7 11.4-9 18.7-9s14.2 3.3 18.7 9l17.3 21.6 56-84C360.5 132 368 128 376 128s15.5 4 20 10.7zM192 128a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM48 120c0-13.3-10.7-24-24-24S0 106.7 0 120L0 344c0 75.1 60.9 136 136 136l320 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-320 0c-48.6 0-88-39.4-88-88l0-224z"></path></symbol><symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></symbol><symbol id="i-layer-group" viewBox="0 0 576 512"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"></path></symbol><symbol id="i-paper-plane" viewBox="0 0 512 512"><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480l0-83.6c0-4 1.5-7.8 4.2-10.8L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"></path></symbol><symbol id="i-robot" viewBox="0 0 640 512"><path d="M320 0c17.7 0 32 14.3 32 32l0 64 120 0c39.8 0 72 32.2 72 72l0 272c0 39.8-32.2 72-72 72l-304 0c-39.8 0-72-32.2-72-72l0-272c0-39.8 32.2-72 72-72l120 0 0-64c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224l16 0 0 192-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0 0-192 16 0z"></path></symbol><symbol id="i-rotate" viewBox="0 0 512 512"><path d="M142.9 142.9c-17.5 17.5-30.1 38-37.8 59.8c-5.9 16.7-24.2 25.4-40.8 19.5s-25.4-24.2-19.5-40.8C55.6 150.7 73.2 122 97.6 97.6c87.2-87.2 228.3-87.5 315.8-1L455 55c6.9-6.9 17.2-8.9 26.2-5.2s14.8 12.5 14.8 22.2l0 128c0 13.3-10.7 24-24 24l-8.4 0c0 0 0 0 0 0L344 224c-9.7 0-18.5-5.8-22.2-14.8s-1.7-19.3 5.2-26.2l41.1-41.1c-62.6-61.5-163.1-61.2-225.3 1zM16 312c0-13.3 10.7-24 24-24l7.6 0 .7 0L168 288c9.7 0 18.5 5.8 22.2 14.8s1.7 19.3-5.2 26.2l-41.1 41.1c62.6 61.5 163.1 61.2 225.3-1c17.5-17.5 30.1-38 37.8-59.8c5.9-16.7 24.2-25.4 40.8-19.5s25.4 24.2 19.5 40.8c-10.8 30.6-28.4 59.3-52.9 83.8c-87.2 87.2-228.3 87.5-315.8 1L57 457c-6.9 6.9-17.2 8.9-26.2 5.2S16 449.7 16 440l0-119.6 0-.7 0-7.6z"></path></symbol><symbol id="i-rotate-left" viewBox="0 0 512 512"><path d="M48.5 224L40 224c-13.3 0-24-10.7-24-24L16 72c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2L98.6 96.6c87.6-86.5 228.7-86.2 315.8 1c87.5 87.5 87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3c-62.2-62.2-162.7-62.5-225.3-1L185 183c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8L48.5 224z"></path></symbol><symbol id="i-star" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"></path></symbol><symbol id="i-tiktok" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"></path></symbol><symbol id="i-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"></path></symbol></svg><!-- icons:end -->
   <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:font-bold focus:text-ink" href="#main">Перейти до змісту</a>
 
   <!-- ===================== HEADER ===================== -->
   <header class="gutter-x sticky top-0 z-40 flex flex-wrap items-center justify-between gap-x-4 border-b border-surface-2 bg-ink py-3">
-    <a class="flex items-center gap-2 rounded-lg text-xl font-bold" href="#top" aria-label="UkrMovych — на початок">
-      <img src="assets/images/logo.png" alt="" width="40" height="40" class="size-10">
+    <a class="flex min-h-12 items-center gap-2 rounded-lg text-xl font-bold" href="#top" aria-label="UkrMovych — на початок">
+      <img src="assets/images/logo-96.webp" alt="" width="40" height="40" class="size-10">
       <span>Ukr<span class="text-brand">Movych</span></span>
       <span class="hidden rounded-lg bg-brand px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-ink sm:inline-block">НМТ</span>
     </a>
 
     <!-- Гамбургер: лише на мобільних і планшетах (до lg) -->
-    <button id="menu-toggle" type="button" class="inline-flex size-11 items-center justify-center rounded-lg border border-surface-2 text-xl transition-colors hover:border-brand hover:text-brand lg:hidden" aria-controls="menu" aria-expanded="false" aria-label="Відкрити меню">
-      <i class="fas fa-bars" aria-hidden="true"></i>
+    <button id="menu-toggle" type="button" class="inline-flex size-12 items-center justify-center rounded-lg border border-surface-2 text-xl transition-colors hover:border-brand hover:text-brand lg:hidden" aria-controls="menu" aria-expanded="false" aria-label="Відкрити меню">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bars"></use></svg>
     </button>
 
     <!-- Меню: на мобільних приховане (hidden), з lg — горизонтальне (lg:flex) -->
     <div id="menu" class="hidden w-full flex-col gap-4 pb-4 pt-2 lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:pb-0 lg:pt-0">
       <nav class="lg:mx-auto" aria-label="Головна навігація">
         <ul class="flex flex-col gap-1 text-sm lg:flex-row lg:gap-6">
-          <li><a class="flex min-h-11 items-center rounded-lg transition-colors hover:text-brand lg:min-h-0" href="#how">Як це працює</a></li>
-          <li><a class="flex min-h-11 items-center rounded-lg transition-colors hover:text-brand lg:min-h-0" href="#trainer">Тренажер</a></li>
-          <li><a class="flex min-h-11 items-center rounded-lg transition-colors hover:text-brand lg:min-h-0" href="#calculator">Калькулятор</a></li>
-          <li><a class="flex min-h-11 items-center rounded-lg transition-colors hover:text-brand lg:min-h-0" href="#reviews">Відгуки</a></li>
-          <li><a class="flex min-h-11 items-center rounded-lg transition-colors hover:text-brand lg:min-h-0" href="#gallery">Галерея</a></li>
-          <li><a class="flex min-h-11 items-center rounded-lg transition-colors hover:text-brand lg:min-h-0" href="#pricing">Тарифи</a></li>
-          <li><a class="flex min-h-11 items-center rounded-lg transition-colors hover:text-brand lg:min-h-0" href="#faq">FAQ</a></li>
+          <li><a class="flex min-h-12 items-center rounded-lg transition-colors hover:text-brand lg:min-h-12" href="#how">Як це працює</a></li>
+          <li><a class="flex min-h-12 items-center rounded-lg transition-colors hover:text-brand lg:min-h-12" href="#trainer">Тренажер</a></li>
+          <li><a class="flex min-h-12 items-center rounded-lg transition-colors hover:text-brand lg:min-h-12" href="#calculator">Калькулятор</a></li>
+          <li><a class="flex min-h-12 items-center rounded-lg transition-colors hover:text-brand lg:min-h-12" href="#reviews">Відгуки</a></li>
+          <li><a class="flex min-h-12 items-center rounded-lg transition-colors hover:text-brand lg:min-h-12" href="#gallery">Галерея</a></li>
+          <li><a class="flex min-h-12 items-center rounded-lg transition-colors hover:text-brand lg:min-h-12" href="#pricing">Тарифи</a></li>
+          <li><a class="flex min-h-12 items-center rounded-lg transition-colors hover:text-brand lg:min-h-12" href="#faq">FAQ</a></li>
         </ul>
       </nav>
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center lg:gap-4">
-        <a class="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border-2 border-transparent bg-brand px-4 py-2.5 text-sm font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:bg-brand-pressed active:shadow-hard-sm sm:w-auto" href="#trainer">Спробувати безкоштовно</a>
+        <a class="inline-flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-transparent bg-brand px-4 py-2.5 text-sm font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:bg-brand-pressed active:shadow-hard-sm sm:w-auto" href="#trainer">Спробувати безкоштовно</a>
       </div>
     </div>
   </header>
@@ -96,7 +70,7 @@
     <section class="gutter-x flex flex-col items-stretch gap-8 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16" id="top" aria-labelledby="hero-title">
       <div class="flex max-w-[640px] flex-col items-start gap-8">
         <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
-          <i class="fas fa-fire text-brand" aria-hidden="true"></i> Підготовка до НМТ 2026 без нудьги
+          <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-fire"></use></svg> Підготовка до НМТ 2026 без нудьги
         </p>
         <h1 id="hero-title" class="text-display font-black">
           +1 бал на НМТ <span class="text-brand underline decoration-4 underline-offset-8">за 20 секунд</span> щодня
@@ -109,8 +83,8 @@
           <span class="sr-only">персоналізовані лайфхаки, інтервальне повторення, розбір кожної помилки, всі 233 слова НМТ</span>
         </p>
         <div class="flex w-full flex-wrap items-center gap-4">
-          <a class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-brand px-7 py-4 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:bg-brand-pressed active:shadow-hard-sm sm:w-auto" href="#trainer">
-            Знайти свою слабку тему <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          <a class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-brand px-7 py-4 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:bg-brand-pressed active:shadow-hard-sm sm:w-auto" href="#trainer">
+            Знайти свою слабку тему <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
           </a>
           <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted">
             <span class="flex" aria-hidden="true">
@@ -136,12 +110,12 @@
           </div>
         </dl>
       </div>
-      <img class="mx-auto h-auto w-full max-w-[340px] lg:mx-0 lg:max-w-[440px]" src="assets/images/hero.png" alt="Чат-тренажер UkrMovych: тест із варіантами відповідей, прогрес і серія днів" width="687" height="814" onerror="this.hidden=true">
+      <img class="mx-auto h-auto w-full max-w-[340px] lg:mx-0 lg:max-w-[440px]" src="assets/images/hero.webp" alt="Чат-тренажер UkrMovych: тест із варіантами відповідей, прогрес і серія днів" width="687" height="814" fetchpriority="high">
     </section>
 
     <!-- ===================== ПАРТНЕРИ ===================== -->
     <section class="gutter-x border-y border-surface-2 py-8" aria-label="Партнери">
-      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-4 font-black uppercase text-slate-500 md:justify-between">
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-4 font-black uppercase text-slate-400 md:justify-between">
         <li>Ukraine</li><li>Ministry of Education</li><li>NMT Hub</li><li>Osvita.ua</li><li>ZNO.ua</li>
       </ul>
     </section>
@@ -150,7 +124,7 @@
     <section class="gutter-x grid grid-cols-1 gap-8 py-12 sm:grid-cols-2 lg:grid-cols-3 lg:py-16" id="how" aria-labelledby="how-title">
       <header class="col-span-full flex flex-col items-center gap-4 text-center">
         <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide">
-          <i class="fas fa-clone text-brand" aria-hidden="true"></i> Флешкартки
+          <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-clone"></use></svg> Флешкартки
         </p>
         <h2 id="how-title" class="text-h2 font-black">Спробуй прямо зараз: обери <em class="italic text-brand">проблемну</em> тему</h2>
       </header>
@@ -159,20 +133,20 @@
         <div class="flip-inner">
           <div class="flip-face flex flex-col items-start gap-2 overflow-hidden rounded-2xl border-2 border-black bg-surface pb-4 shadow-hard [&>:not(figure)]:mx-8" data-face="front">
             <figure class="card-media--grid relative mb-4 grid min-h-[210px] w-full place-items-center self-stretch border-b-2 border-black">
-              <img class="relative h-[68px] w-auto" src="assets/icons/icon-words.png" alt="" width="63" height="68" loading="lazy">
+              <img class="relative h-[68px] w-auto" src="assets/icons/icon-words.webp" alt="" width="63" height="68" loading="lazy">
             </figure>
             <p class="inline-block rounded-lg bg-brand px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-ink">Наголоси</p>
             <h3 class="text-2xl font-bold">Всі 233 слова НМТ</h3>
             <p class="text-muted">Тренажер наголосів і винятків. Усі слова іспиту вивчаються за тиждень без зубрьожки.</p>
-            <p class="inline-flex items-center gap-2 rounded-lg border border-black bg-ink px-2.5 py-1 text-sm"><i class="fas fa-chart-simple text-brand" aria-hidden="true"></i> 233 слова • 57 аудіошпор</p>
-            <button type="button" data-flip class="mt-auto inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm">Перевернути картку <i class="fas fa-rotate" aria-hidden="true"></i></button>
+            <p class="inline-flex items-center gap-2 rounded-lg border border-black bg-ink px-2.5 py-1 text-sm"><svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-chart-simple"></use></svg> 233 слова • 57 аудіошпор</p>
+            <button type="button" data-flip class="mt-auto inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm">Перевернути картку <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate"></use></svg></button>
           </div>
           <div class="flip-face flex flex-col items-start gap-2 overflow-hidden rounded-2xl border-2 border-black bg-surface pb-4 shadow-hard [&>:not(figure)]:mx-8 flip-back pt-8" data-face="back">
             <p class="inline-block rounded-lg bg-brand px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-ink">Наголоси</p>
             <h3 class="text-2xl font-bold">Слова-пастки</h3>
             <p class="text-lg text-white">Наголошений склад — велика літера: квартАл, каталОг, цемЕнт, чорнИло. Вчи слова разом із виняткам — так вони тримаються в пам’яті довше.</p>
-            <a class="mt-auto inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-transparent bg-brand px-5 py-3 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm" href="#trainer" data-topic-link="stress">Потренувати наголоси</a>
-            <button type="button" data-flip class="inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm"><i class="fas fa-rotate-left" aria-hidden="true"></i> Назад</button>
+            <a class="mt-auto inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-transparent bg-brand px-5 py-3 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm" href="#trainer" data-topic-link="stress">Потренувати наголоси</a>
+            <button type="button" data-flip class="inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-left"></use></svg> Назад</button>
           </div>
         </div>
       </article>
@@ -180,20 +154,20 @@
         <div class="flip-inner">
           <div class="flip-face flex flex-col items-start gap-2 overflow-hidden rounded-2xl border-2 border-black bg-surface pb-4 shadow-hard [&>:not(figure)]:mx-8" data-face="front">
             <figure class="card-media--ring bg-surface relative mb-4 grid min-h-[210px] w-full place-items-center self-stretch border-b-2 border-black">
-              <img class="relative h-[68px] w-auto" src="assets/icons/icon-repeat.png" alt="" width="63" height="68" loading="lazy">
+              <img class="relative h-[68px] w-auto" src="assets/icons/icon-repeat.webp" alt="" width="63" height="68" loading="lazy">
             </figure>
             <p class="inline-block rounded-lg bg-brand px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-ink">Інтервальне повторення</p>
             <h3 class="text-2xl font-bold">Розумні нагадування</h3>
             <p class="text-muted">Бот сам формує графік повторень, щоб вивчені правила не забулися перед іспитом.</p>
-            <p class="inline-flex items-center gap-2 rounded-lg border border-black bg-ink px-2.5 py-1 text-sm"><i class="fas fa-layer-group text-brand" aria-hidden="true"></i> 250+ завдань • 40+ тем</p>
-            <button type="button" data-flip class="mt-auto inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm">Перевернути картку <i class="fas fa-rotate" aria-hidden="true"></i></button>
+            <p class="inline-flex items-center gap-2 rounded-lg border border-black bg-ink px-2.5 py-1 text-sm"><svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-layer-group"></use></svg> 250+ завдань • 40+ тем</p>
+            <button type="button" data-flip class="mt-auto inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm">Перевернути картку <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate"></use></svg></button>
           </div>
           <div class="flip-face flex flex-col items-start gap-2 overflow-hidden rounded-2xl border-2 border-black bg-surface pb-4 shadow-hard [&>:not(figure)]:mx-8 flip-back pt-8" data-face="back">
             <p class="inline-block rounded-lg bg-brand px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-ink">Інтервальне повторення</p>
             <h3 class="text-2xl font-bold">Приклад графіка</h3>
             <p class="text-lg text-white">Повторюй правило через 1, 3, 7 і 21 день. Бот сам нагадає про кожен крок і підсуне завдання саме з тих тем, де ти помиляєшся.</p>
-            <a class="mt-auto inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-transparent bg-brand px-5 py-3 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm" href="#calculator">Порахувати прогноз</a>
-            <button type="button" data-flip class="inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm"><i class="fas fa-rotate-left" aria-hidden="true"></i> Назад</button>
+            <a class="mt-auto inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-transparent bg-brand px-5 py-3 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm" href="#calculator">Порахувати прогноз</a>
+            <button type="button" data-flip class="inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-left"></use></svg> Назад</button>
           </div>
         </div>
       </article>
@@ -201,20 +175,20 @@
         <div class="flip-inner">
           <div class="flip-face flex flex-col items-start gap-2 overflow-hidden rounded-2xl border-2 border-black bg-surface pb-4 shadow-hard [&>:not(figure)]:mx-8" data-face="front">
             <figure class="card-media--lines relative mb-4 grid min-h-[210px] w-full place-items-center self-stretch border-b-2 border-black">
-              <img class="relative h-[68px] w-auto" src="assets/icons/icon-trainers.png" alt="" width="63" height="68" loading="lazy">
+              <img class="relative h-[68px] w-auto" src="assets/icons/icon-trainers.webp" alt="" width="63" height="68" loading="lazy">
             </figure>
             <p class="inline-block rounded-lg bg-brand px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-ink">Лексичні помилки</p>
             <h3 class="text-2xl font-bold">Нескінченні тренажери</h3>
             <p class="text-muted">Авторські пастки формату НМТ, візуалізовані схеми та моментальний розбір помилок.</p>
-            <p class="inline-flex items-center gap-2 rounded-lg border border-black bg-ink px-2.5 py-1 text-sm"><i class="fas fa-bolt text-brand" aria-hidden="true"></i> 110+ тренажерів • до +90 балів</p>
-            <button type="button" data-flip class="mt-auto inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm">Перевернути картку <i class="fas fa-rotate" aria-hidden="true"></i></button>
+            <p class="inline-flex items-center gap-2 rounded-lg border border-black bg-ink px-2.5 py-1 text-sm"><svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-bolt"></use></svg> 110+ тренажерів • до +90 балів</p>
+            <button type="button" data-flip class="mt-auto inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm">Перевернути картку <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate"></use></svg></button>
           </div>
           <div class="flip-face flex flex-col items-start gap-2 overflow-hidden rounded-2xl border-2 border-black bg-surface pb-4 shadow-hard [&>:not(figure)]:mx-8 flip-back pt-8" data-face="back">
             <p class="inline-block rounded-lg bg-brand px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-ink">Лексичні помилки</p>
             <h3 class="text-2xl font-bold">Одягнути чи надягнути?</h3>
             <p class="text-lg text-white">Одягаємо когось, надягаємо щось: одягнути дитину, надягнути шапку. Такі пари слів часто трапляються в завданнях НМТ.</p>
-            <a class="mt-auto inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-transparent bg-brand px-5 py-3 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm" href="#trainer" data-topic-link="spelling">Спробувати тренажер</a>
-            <button type="button" data-flip class="inline-flex min-h-11 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm"><i class="fas fa-rotate-left" aria-hidden="true"></i> Назад</button>
+            <a class="mt-auto inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-transparent bg-brand px-5 py-3 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm" href="#trainer" data-topic-link="spelling">Спробувати тренажер</a>
+            <button type="button" data-flip class="inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white shadow-hard transition hover:border-brand active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-sm"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-left"></use></svg> Назад</button>
           </div>
         </div>
       </article>
@@ -223,10 +197,10 @@
     <!-- ===================== ТРЕНАЖЕР ===================== -->
     <section class="gutter-x grid grid-cols-1 gap-x-16 gap-y-4 py-12 lg:grid-cols-2 lg:content-center lg:py-16" id="trainer" aria-labelledby="trainer-title">
       <ul class="flex flex-wrap gap-2 lg:col-start-1" aria-label="Теми тренажера">
-        <li><button type="button" data-topic="stress" aria-pressed="false" class="min-h-11 rounded-full border border-surface-2 bg-surface px-4 py-2 text-sm font-bold text-muted transition-colors hover:border-brand">Наголоси</button></li>
-        <li><button type="button" data-topic="spelling" aria-pressed="true" class="min-h-11 rounded-full border border-brand bg-surface px-4 py-2 text-sm font-bold text-white transition-colors hover:border-brand">Правопис е–и–і</button></li>
-        <li><button type="button" data-topic="simplification" aria-pressed="false" class="min-h-11 rounded-full border border-surface-2 bg-surface px-4 py-2 text-sm font-bold text-muted transition-colors hover:border-brand">Спрощення</button></li>
-        <li><button type="button" data-topic="apostrophe" aria-pressed="false" class="min-h-11 rounded-full border border-surface-2 bg-surface px-4 py-2 text-sm font-bold text-muted transition-colors hover:border-brand">Апостроф</button></li>
+        <li><button type="button" data-topic="stress" aria-pressed="false" class="min-h-12 rounded-full border border-surface-2 bg-surface px-4 py-2 text-sm font-bold text-muted transition-colors hover:border-brand">Наголоси</button></li>
+        <li><button type="button" data-topic="spelling" aria-pressed="true" class="min-h-12 rounded-full border border-brand bg-surface px-4 py-2 text-sm font-bold text-white transition-colors hover:border-brand">Правопис е–и–і</button></li>
+        <li><button type="button" data-topic="simplification" aria-pressed="false" class="min-h-12 rounded-full border border-surface-2 bg-surface px-4 py-2 text-sm font-bold text-muted transition-colors hover:border-brand">Спрощення</button></li>
+        <li><button type="button" data-topic="apostrophe" aria-pressed="false" class="min-h-12 rounded-full border border-surface-2 bg-surface px-4 py-2 text-sm font-bold text-muted transition-colors hover:border-brand">Апостроф</button></li>
       </ul>
       <h2 id="trainer-title" class="text-h2 font-black lg:col-start-1">Прокачуй грамотність граючи в тренажері</h2>
       <p class="max-w-[46ch] text-base text-muted sm:text-lg lg:col-start-1">Наш бот аналізує твої помилки та підбирає завдання саме на ті теми, де ти втрачаєш бали.</p>
@@ -235,10 +209,10 @@
         <p class="flex flex-wrap items-center gap-2 text-sm font-bold">
           <span class="inline-block rounded-lg bg-ink px-2.5 py-0.5 text-xs font-black uppercase tracking-wide text-white">Limited offer</span> Знижка 30% розблокована!
         </p>
-        <time class="justify-self-start rounded-lg bg-black/15 px-3 py-1.5 font-black sm:justify-self-end" datetime="PT14M59S"><i class="far fa-clock" aria-hidden="true"></i> <span data-countdown>14:59</span></time>
-        <p><strong class="text-3xl font-black">99 грн</strong> <s class="font-bold opacity-60">145 грн</s></p>
-        <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-ink px-5 py-3 font-bold text-white transition hover:bg-black active:scale-95 sm:justify-self-end" href="pay.html">
-          Забрати доступ <i class="fas fa-arrow-right text-brand" aria-hidden="true"></i>
+        <time class="justify-self-start rounded-lg bg-black/15 px-3 py-1.5 font-black sm:justify-self-end" datetime="PT14M59S"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span data-countdown>14:59</span></time>
+        <p><strong class="text-3xl font-black">99 грн</strong> <s class="font-bold opacity-80">145 грн</s></p>
+        <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-ink px-5 py-3 font-bold text-white transition hover:bg-black active:scale-95 sm:justify-self-end" href="pay.html">
+          Забрати доступ <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
         </a>
         <div class="flex items-center gap-4 border-t border-black/20 pt-4 sm:col-span-2">
           <!-- QR малює assets/js/qr.js: веде на pay.html цього ж сайту -->
@@ -264,7 +238,7 @@
             <li class="flex items-center gap-2 rounded-lg border border-surface-2 bg-ink p-2.5 text-xs"><b class="inline-grid size-5 place-items-center rounded bg-surface-2">D</b> кр…латий, д…ректор, б…нзин</li>
           </ul>
           <p id="quiz-feedback" class="mt-3 min-h-[2.5rem] text-xs text-muted" role="status" aria-live="polite"></p>
-          <button id="quiz-next" type="button" class="mt-2 inline-flex hidden min-h-11 w-full items-center justify-center rounded-lg border-2 border-black bg-brand px-3 py-2 text-xs font-bold text-ink transition hover:bg-brand-hover active:scale-95">Наступне питання</button>
+          <button id="quiz-next" type="button" class="mt-2 inline-flex hidden min-h-12 w-full items-center justify-center rounded-lg border-2 border-black bg-brand px-3 py-2 text-xs font-bold text-ink transition hover:bg-brand-hover active:scale-95">Наступне питання</button>
         </article>
       </aside>
     </section>
@@ -275,7 +249,7 @@
     <section class="gutter-x flex flex-col items-center gap-8 py-12 lg:py-16" id="calculator" aria-labelledby="calc-title">
       <header class="flex max-w-[60ch] flex-col items-center gap-4 text-center">
         <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide">
-          <i class="fas fa-calculator text-brand" aria-hidden="true"></i> Калькулятор
+          <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-calculator"></use></svg> Калькулятор
         </p>
         <h2 id="calc-title" class="text-h2 font-black">Скільки балів ти <em class="italic text-brand">додаси</em> до НМТ?</h2>
         <p class="text-muted">Вкажи свій рівень, час до іспиту та режим занять — отримай орієнтовний прогноз. Результат оновлюється одразу.</p>
@@ -285,17 +259,17 @@
         <form id="calc-form" data-calc="form" class="grid grid-cols-1 gap-4 rounded-3xl border border-surface-2 bg-surface p-6 sm:grid-cols-2 sm:p-8" novalidate aria-label="Параметри прогнозу">
           <div class="flex flex-col gap-1.5">
             <label for="calc-score" class="text-xs font-bold">Поточний бал (100–200)</label>
-            <input id="calc-score" data-field="score" class="min-h-11 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="number" inputmode="numeric" min="100" max="200" step="1" value="150" required aria-required="true" aria-invalid="false" aria-describedby="calc-score-error">
+            <input id="calc-score" data-field="score" class="min-h-12 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="number" inputmode="numeric" min="100" max="200" step="1" value="150" required aria-required="true" aria-invalid="false" aria-describedby="calc-score-error">
             <p id="calc-score-error" data-error="score" class="hidden text-xs text-red-400"></p>
           </div>
           <div class="flex flex-col gap-1.5">
             <label for="calc-days" class="text-xs font-bold">Днів до НМТ (1–365)</label>
-            <input id="calc-days" data-field="days" class="min-h-11 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="number" inputmode="numeric" min="1" max="365" step="1" value="60" required aria-required="true" aria-invalid="false" aria-describedby="calc-days-error">
+            <input id="calc-days" data-field="days" class="min-h-12 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="number" inputmode="numeric" min="1" max="365" step="1" value="60" required aria-required="true" aria-invalid="false" aria-describedby="calc-days-error">
             <p id="calc-days-error" data-error="days" class="hidden text-xs text-red-400"></p>
           </div>
           <div class="flex flex-col gap-1.5 sm:col-span-2">
             <label for="calc-topic" class="text-xs font-bold">Слабка тема</label>
-            <select id="calc-topic" data-field="topic" class="min-h-11 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm text-white focus:border-brand" aria-invalid="false" aria-describedby="calc-topic-error">
+            <select id="calc-topic" data-field="topic" class="min-h-12 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm text-white focus:border-brand" aria-invalid="false" aria-describedby="calc-topic-error">
               <option value="all">Усі теми</option>
               <option value="stress">Наголоси</option>
               <option value="spelling">Правопис е–и–і</option>
@@ -309,14 +283,14 @@
               <span>Часу на день</span>
               <output for="calc-minutes" data-out="minutes" class="text-brand">20 хв</output>
             </label>
-            <input id="calc-minutes" data-field="minutes" class="h-11 w-full accent-brand" type="range" min="5" max="120" step="5" value="20" aria-invalid="false" aria-describedby="calc-minutes-error">
+            <input id="calc-minutes" data-field="minutes" class="h-12 w-full accent-brand" type="range" min="5" max="120" step="5" value="20" aria-invalid="false" aria-describedby="calc-minutes-error">
             <p id="calc-minutes-error" data-error="minutes" class="hidden text-xs text-red-400"></p>
           </div>
           <fieldset class="flex flex-col gap-1 sm:col-span-2">
             <legend class="mb-1 text-xs font-bold">Що вмикаєш у тренажері</legend>
-            <label for="calc-spaced" class="flex min-h-11 items-center gap-2 text-sm text-muted"><input id="calc-spaced" data-field="spaced" class="size-5 accent-brand" type="checkbox"> Інтервальне повторення (+25%)</label>
-            <label for="calc-review" class="flex min-h-11 items-center gap-2 text-sm text-muted"><input id="calc-review" data-field="review" class="size-5 accent-brand" type="checkbox"> Розбір кожної помилки (+15%)</label>
-            <label for="calc-streak" class="flex min-h-11 items-center gap-2 text-sm text-muted"><input id="calc-streak" data-field="streak" class="size-5 accent-brand" type="checkbox"> Серія днів без пропусків (+10%)</label>
+            <label for="calc-spaced" class="flex min-h-12 items-center gap-2 text-sm text-muted"><input id="calc-spaced" data-field="spaced" class="size-5 accent-brand" type="checkbox"> Інтервальне повторення (+25%)</label>
+            <label for="calc-review" class="flex min-h-12 items-center gap-2 text-sm text-muted"><input id="calc-review" data-field="review" class="size-5 accent-brand" type="checkbox"> Розбір кожної помилки (+15%)</label>
+            <label for="calc-streak" class="flex min-h-12 items-center gap-2 text-sm text-muted"><input id="calc-streak" data-field="streak" class="size-5 accent-brand" type="checkbox"> Серія днів без пропусків (+10%)</label>
           </fieldset>
         </form>
 
@@ -331,8 +305,8 @@
             <p class="mt-4 text-sm font-semibold" data-result="note" aria-live="polite"></p>
           </div>
           <div class="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-            <a class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-ink px-5 py-3 font-bold text-white transition hover:bg-black active:scale-95" href="pay.html">Почати в боті <i class="fas fa-arrow-right text-brand" aria-hidden="true"></i></a>
-            <button type="button" data-calc="reset" class="inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl border-2 border-ink px-5 py-3 font-bold transition hover:bg-black/10 active:scale-95">Скинути</button>
+            <a class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-ink px-5 py-3 font-bold text-white transition hover:bg-black active:scale-95" href="pay.html">Почати в боті <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+            <button type="button" data-calc="reset" class="inline-flex min-h-12 flex-1 items-center justify-center rounded-2xl border-2 border-ink px-5 py-3 font-bold transition hover:bg-black/10 active:scale-95">Скинути</button>
           </div>
         </aside>
       </div>
@@ -344,7 +318,7 @@
     <section class="gutter-x flex flex-col items-center gap-8 py-12 lg:py-16" id="video" aria-labelledby="video-title">
       <header class="flex max-w-[60ch] flex-col items-center gap-4 text-center">
         <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide">
-          <i class="fas fa-circle-play text-brand" aria-hidden="true"></i> Відео
+          <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-circle-play"></use></svg> Відео
         </p>
         <h2 id="video-title" class="text-h2 font-black">Дивись, як це <em class="italic text-brand">працює</em></h2>
         <p class="text-muted">Коротке відео про UkrMovych: як проходить підготовка до НМТ з української мови.</p>
@@ -352,7 +326,7 @@
       <div class="aspect-video w-full max-w-3xl overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard">
         <iframe
           class="size-full border-0"
-          src="https://www.youtube.com/embed/MMttRCcRjyk"
+          src="https://www.youtube-nocookie.com/embed/MMttRCcRjyk"
           title="Відео про UkrMovych: підготовка до НМТ з української мови"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
@@ -367,7 +341,7 @@
     <section class="gutter-x grid grid-cols-1 gap-8 py-12 lg:grid-cols-[2fr_1fr] lg:py-16" id="location" aria-labelledby="location-title">
       <header class="col-span-full flex flex-col items-center gap-4 text-center">
         <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide">
-          <i class="fas fa-earth-europe text-brand" aria-hidden="true"></i> Онлайн
+          <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-earth-europe"></use></svg> Онлайн
         </p>
         <h2 id="location-title" class="text-h2 font-black">Навчайся онлайн <em class="italic text-brand">з будь-якого міста</em></h2>
       </header>
@@ -408,7 +382,7 @@
     <section class="gutter-x grid grid-cols-1 gap-8 py-12 lg:py-16" id="reviews" aria-labelledby="reviews-title">
       <header class="col-span-full flex flex-col items-center gap-4 text-center">
         <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide">
-          <i class="fas fa-star text-brand" aria-hidden="true"></i> Відгуки
+          <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Відгуки
         </p>
         <h2 id="reviews-title" class="text-h2 font-black">Що кажуть <em class="italic text-brand">наші учні</em></h2>
         <p class="max-w-[60ch] text-muted">Понад 5000 учнів вже готуються до НМТ разом з UkrMovych. Приєднуйся до ком'юніті успішних абітурієнтів.</p>
@@ -416,74 +390,74 @@
 
       <!-- ЛР №10: Swiper.js (CDN, Vanilla JS) — слайдер відгуків. Налаштування: assets/js/plugins.js -->
       <div class="col-span-full min-w-0">
-        <div class="swiper reviews-swiper" aria-roledescription="карусель" aria-label="Відгуки учнів UkrMovych">
+        <div class="swiper reviews-swiper" role="region" aria-roledescription="карусель" aria-label="Відгуки учнів UkrMovych">
           <div class="swiper-wrapper">
         <article class="swiper-slide !flex !h-auto flex-col gap-4 rounded-2xl border border-surface-2 bg-surface p-6 sm:p-8" aria-label="Відгук 1 з 6">
           <header class="flex items-center gap-4">
             <span class="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-surface-2 text-sm font-bold" aria-hidden="true">В</span>
-            <p class="flex flex-col"><strong>Владислава</strong><span class="block text-sm tracking-[2px] text-brand" aria-label="5 з 5">★★★★★</span></p>
+            <p class="flex flex-col"><strong>Владислава</strong><span class="block text-sm tracking-[2px] text-brand" role="img" aria-label="Оцінка 5 з 5">★★★★★</span></p>
           </header>
           <blockquote class="flex-1 text-sm italic text-muted">"Неймовірно корисний сервіс! Квізлети просто топ — за допомогою них запам'ятовувати складні правила стало набагато простіше. Бот завжди під рукою, коли є вільна хвилинка."</blockquote>
           <footer class="flex justify-between border-t border-surface-2 pt-4 text-muted">
-            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 195+ балів</small><i class="fab fa-instagram" aria-hidden="true"></i>
+            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 195+ балів</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg>
           </footer>
         </article>
         <article class="swiper-slide !flex !h-auto flex-col gap-4 rounded-2xl border border-surface-2 bg-surface p-6 sm:p-8" aria-label="Відгук 2 з 6">
           <header class="flex items-center gap-4">
             <span class="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-surface-2 text-sm font-bold" aria-hidden="true">М</span>
-            <p class="flex flex-col"><strong>Марія</strong><span class="block text-sm tracking-[2px] text-brand" aria-label="5 з 5">★★★★★</span></p>
+            <p class="flex flex-col"><strong>Марія</strong><span class="block text-sm tracking-[2px] text-brand" role="img" aria-label="Оцінка 5 з 5">★★★★★</span></p>
           </header>
           <blockquote class="flex-1 text-sm italic text-muted">"Раніше наголоси були моїм найбільшим жахом. Завдяки вашій системі повторень всі наголоси вивчила за тиждень! Тепер клацаю ці завдання як горішки."</blockquote>
           <footer class="flex justify-between border-t border-surface-2 pt-4 text-muted">
-            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 200 балів</small><i class="fas fa-robot" aria-hidden="true"></i>
+            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 200 балів</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-robot"></use></svg>
           </footer>
         </article>
         <article class="swiper-slide !flex !h-auto flex-col gap-4 rounded-2xl border border-surface-2 bg-surface p-6 sm:p-8" aria-label="Відгук 3 з 6">
           <header class="flex items-center gap-4">
             <span class="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-surface-2 text-sm font-bold" aria-hidden="true">Н</span>
-            <p class="flex flex-col"><strong>Назар</strong><span class="block text-sm tracking-[2px] text-brand" aria-label="5 з 5">★★★★★</span></p>
+            <p class="flex flex-col"><strong>Назар</strong><span class="block text-sm tracking-[2px] text-brand" role="img" aria-label="Оцінка 5 з 5">★★★★★</span></p>
           </header>
           <blockquote class="flex-1 text-sm italic text-muted">"Допомагає нагадуваннями не закидати навчання. Дуже зручно, що бот сам каже, коли пора потренуватись. Матеріал викладений структуровано і без зайвої води."</blockquote>
           <footer class="flex justify-between border-t border-surface-2 pt-4 text-muted">
-            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 190+ балів</small><i class="fab fa-tiktok" aria-hidden="true"></i>
+            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 190+ балів</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tiktok"></use></svg>
           </footer>
         </article>
         <article class="swiper-slide !flex !h-auto flex-col gap-4 rounded-2xl border border-surface-2 bg-surface p-6 sm:p-8" aria-label="Відгук 4 з 6">
           <header class="flex items-center gap-4">
             <span class="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-surface-2 text-sm font-bold" aria-hidden="true">Д</span>
-            <p class="flex flex-col"><strong>Дарина</strong><span class="block text-sm tracking-[2px] text-brand" aria-label="5 з 5">★★★★★</span></p>
+            <p class="flex flex-col"><strong>Дарина</strong><span class="block text-sm tracking-[2px] text-brand" role="img" aria-label="Оцінка 5 з 5">★★★★★</span></p>
           </header>
           <blockquote class="flex-1 text-sm italic text-muted">"Розбір помилок одразу після відповіді — те, чого мені не вистачало. Бачу правило, розумію, чому помилилась, і більше не наступаю на ті самі граблі."</blockquote>
           <footer class="flex justify-between border-t border-surface-2 pt-4 text-muted">
-            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 188 балів</small><i class="fab fa-instagram" aria-hidden="true"></i>
+            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 188 балів</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg>
           </footer>
         </article>
         <article class="swiper-slide !flex !h-auto flex-col gap-4 rounded-2xl border border-surface-2 bg-surface p-6 sm:p-8" aria-label="Відгук 5 з 6">
           <header class="flex items-center gap-4">
             <span class="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-surface-2 text-sm font-bold" aria-hidden="true">Т</span>
-            <p class="flex flex-col"><strong>Тарас</strong><span class="block text-sm tracking-[2px] text-brand" aria-label="5 з 5">★★★★★</span></p>
+            <p class="flex flex-col"><strong>Тарас</strong><span class="block text-sm tracking-[2px] text-brand" role="img" aria-label="Оцінка 5 з 5">★★★★★</span></p>
           </header>
           <blockquote class="flex-1 text-sm italic text-muted">"Займався по 20 хвилин у маршрутці до школи. За два місяці правопис е–и–і перестав бути проблемою, а серія днів реально мотивує не пропускати."</blockquote>
           <footer class="flex justify-between border-t border-surface-2 pt-4 text-muted">
-            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 192 бали</small><i class="fas fa-robot" aria-hidden="true"></i>
+            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 192 бали</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-robot"></use></svg>
           </footer>
         </article>
         <article class="swiper-slide !flex !h-auto flex-col gap-4 rounded-2xl border border-surface-2 bg-surface p-6 sm:p-8" aria-label="Відгук 6 з 6">
           <header class="flex items-center gap-4">
             <span class="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-surface-2 text-sm font-bold" aria-hidden="true">С</span>
-            <p class="flex flex-col"><strong>Софія</strong><span class="block text-sm tracking-[2px] text-brand" aria-label="5 з 5">★★★★★</span></p>
+            <p class="flex flex-col"><strong>Софія</strong><span class="block text-sm tracking-[2px] text-brand" role="img" aria-label="Оцінка 5 з 5">★★★★★</span></p>
           </header>
           <blockquote class="flex-1 text-sm italic text-muted">"Тренажери з пастками формату НМТ — це вогонь. На пробному тесті я вже впізнавала формулювання і не губилась. Дякую за підготовку!"</blockquote>
           <footer class="flex justify-between border-t border-surface-2 pt-4 text-muted">
-            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 198 балів</small><i class="fab fa-tiktok" aria-hidden="true"></i>
+            <small class="text-xs font-bold uppercase tracking-wide">НМТ: 198 балів</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tiktok"></use></svg>
           </footer>
         </article>
           </div>
         </div>
         <div class="mt-8 flex items-center justify-center gap-6">
-          <button type="button" class="reviews-prev inline-flex size-11 items-center justify-center rounded-full border-2 border-surface-2 bg-surface text-brand transition-colors hover:border-brand active:scale-95" aria-label="Попередній відгук"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+          <button type="button" class="reviews-prev inline-flex size-12 items-center justify-center rounded-full border-2 border-surface-2 bg-surface text-brand transition-colors hover:border-brand active:scale-95" aria-label="Попередній відгук"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg></button>
           <div class="reviews-pagination flex items-center"></div>
-          <button type="button" class="reviews-next inline-flex size-11 items-center justify-center rounded-full border-2 border-surface-2 bg-surface text-brand transition-colors hover:border-brand active:scale-95" aria-label="Наступний відгук"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="reviews-next inline-flex size-12 items-center justify-center rounded-full border-2 border-surface-2 bg-surface text-brand transition-colors hover:border-brand active:scale-95" aria-label="Наступний відгук"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></button>
         </div>
       </div>
 
@@ -496,8 +470,8 @@
           <li class="-ml-2.5 grid size-9 place-items-center rounded-full border-2 border-ink bg-surface-2 text-sm font-bold text-white">Н</li>
           <li class="-ml-2.5 grid size-9 place-items-center rounded-full border-2 border-ink bg-ink text-xs font-bold text-white">+5k</li>
         </ul>
-        <a class="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-ink px-5 py-3 font-bold text-white transition hover:bg-black active:scale-95 sm:w-auto sm:justify-self-start lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:mt-0" href="pay.html">
-          Почати навчання <i class="fas fa-arrow-right text-brand" aria-hidden="true"></i>
+        <a class="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-ink px-5 py-3 font-bold text-white transition hover:bg-black active:scale-95 sm:w-auto sm:justify-self-start lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:mt-0" href="pay.html">
+          Почати навчання <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
         </a>
       </aside>
     </section>
@@ -506,40 +480,40 @@
     <section class="gutter-x flex flex-col items-center gap-8 py-12 lg:py-16" id="gallery" aria-labelledby="gallery-title">
       <header class="flex max-w-[60ch] flex-col items-center gap-4 text-center">
         <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide">
-          <i class="fas fa-images text-brand" aria-hidden="true"></i> Галерея
+          <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#i-images"></use></svg> Галерея
         </p>
         <h2 id="gallery-title" class="text-h2 font-black">Подивись, як виглядає <em class="italic text-brand">тренажер</em></h2>
         <p class="text-muted">Натисни на екран, щоб відкрити його на весь розмір. Гортай стрілками, свайпом або клавіатурою.</p>
       </header>
       <ul class="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <li>
-          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-1-pravopys.jpg" data-fancybox="ukrmovych-gallery" data-caption="Тест з правопису е–и–і">
-            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-1-pravopys.jpg" alt="Екран тренажера UkrMovych: тест з правопису е–и–і" width="600" height="400" loading="lazy">
+          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-1-pravopys.webp" data-fancybox="ukrmovych-gallery" data-caption="Тест з правопису е–и–і">
+            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-1-pravopys.webp" alt="Екран тренажера UkrMovych: тест з правопису е–и–і" width="600" height="400" loading="lazy">
           </a>
         </li>
         <li>
-          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-2-nagolosy.jpg" data-fancybox="ukrmovych-gallery" data-caption="Тренажер наголосів">
-            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-2-nagolosy.jpg" alt="Екран тренажера UkrMovych: тренажер наголосів" width="600" height="400" loading="lazy">
+          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-2-nagolosy.webp" data-fancybox="ukrmovych-gallery" data-caption="Тренажер наголосів">
+            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-2-nagolosy.webp" alt="Екран тренажера UkrMovych: тренажер наголосів" width="600" height="400" loading="lazy">
           </a>
         </li>
         <li>
-          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-3-prohres.jpg" data-fancybox="ukrmovych-gallery" data-caption="Серія днів і прогрес за темами">
-            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-3-prohres.jpg" alt="Екран тренажера UkrMovych: серія днів і прогрес за темами" width="600" height="400" loading="lazy">
+          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-3-prohres.webp" data-fancybox="ukrmovych-gallery" data-caption="Серія днів і прогрес за темами">
+            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-3-prohres.webp" alt="Екран тренажера UkrMovych: серія днів і прогрес за темами" width="600" height="400" loading="lazy">
           </a>
         </li>
         <li>
-          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-4-povtorennya.jpg" data-fancybox="ukrmovych-gallery" data-caption="Графік інтервального повторення">
-            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-4-povtorennya.jpg" alt="Екран тренажера UkrMovych: графік інтервального повторення" width="600" height="400" loading="lazy">
+          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-4-povtorennya.webp" data-fancybox="ukrmovych-gallery" data-caption="Графік інтервального повторення">
+            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-4-povtorennya.webp" alt="Екран тренажера UkrMovych: графік інтервального повторення" width="600" height="400" loading="lazy">
           </a>
         </li>
         <li>
-          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-5-rozbir.jpg" data-fancybox="ukrmovych-gallery" data-caption="Моментальний розбір помилок">
-            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-5-rozbir.jpg" alt="Екран тренажера UkrMovych: моментальний розбір помилок" width="600" height="400" loading="lazy">
+          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-5-rozbir.webp" data-fancybox="ukrmovych-gallery" data-caption="Моментальний розбір помилок">
+            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-5-rozbir.webp" alt="Екран тренажера UkrMovych: моментальний розбір помилок" width="600" height="400" loading="lazy">
           </a>
         </li>
         <li>
-          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-6-reiting.jpg" data-fancybox="ukrmovych-gallery" data-caption="Рейтинг тижня серед учнів">
-            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-6-reiting.jpg" alt="Екран тренажера UkrMovych: рейтинг тижня серед учнів" width="600" height="400" loading="lazy">
+          <a class="group block overflow-hidden rounded-2xl border-2 border-black bg-surface shadow-hard transition duration-300 hover:-translate-y-1 hover:shadow-hard-lg" href="assets/gallery/shot-6-reiting.webp" data-fancybox="ukrmovych-gallery" data-caption="Рейтинг тижня серед учнів">
+            <img class="aspect-[3/2] w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/gallery/thumbs/shot-6-reiting.webp" alt="Екран тренажера UkrMovych: рейтинг тижня серед учнів" width="600" height="400" loading="lazy">
           </a>
         </li>
       </ul>
@@ -554,14 +528,14 @@
       <aside class="flex flex-col gap-2 rounded-2xl border border-surface-2 bg-surface p-6 sm:p-8 lg:col-start-1" aria-label="Додаткові питання">
         <h3 class="text-2xl font-bold">Ще питання?</h3>
         <p class="mb-2 text-sm text-muted">Ми відповідаємо швидко і без зайвих слів.</p>
-        <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white transition hover:border-brand active:scale-95" href="#contact"><i class="fas fa-paper-plane" aria-hidden="true"></i> Написати</a>
+        <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white transition hover:border-brand active:scale-95" href="#contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper-plane"></use></svg> Написати</a>
       </aside>
       <ul class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <li><details class="border-b border-surface-2 py-4" open><summary class="faq-summary cursor-pointer rounded-lg font-bold">Чи безпечно оплачувати?</summary><p class="mt-2 text-sm text-muted">Так. Оплата проходить через захищені платіжні системи. Ми не зберігаємо дані карток і не передаємо їх третім особам.</p></details></li>
-        <li><details class="border-b border-surface-2 py-4"><summary class="faq-summary cursor-pointer rounded-lg font-bold">Як дитина отримає доступ?</summary><p class="mt-2 text-sm text-muted">Одразу після оплати ми надаємо повний доступ до платформи. Жодних складних реєстрацій.</p></details></li>
-        <li><details class="border-b border-surface-2 py-4"><summary class="faq-summary cursor-pointer rounded-lg font-bold">Чи відповідає програмі УЦОЯО?</summary><p class="mt-2 text-sm text-muted">Так. Усі завдання створені за офіційними вимогами НМТ. Формат повністю збігається з іспитом.</p></details></li>
-        <li><details class="border-b border-surface-2 py-4"><summary class="faq-summary cursor-pointer rounded-lg font-bold">Таймер знижки закінчився?</summary><p class="mt-2 text-sm text-muted">Нічого страшного. Пройди ще один мікротест, і знижка знову стане доступною.</p></details></li>
-        <li><details class="border-b border-surface-2 py-4"><summary class="faq-summary cursor-pointer rounded-lg font-bold">Залишилися питання?</summary><p class="mt-2 text-sm text-muted">Напиши нам у підтримку або заповни форму нижче.</p></details></li>
+        <li><details class="border-b border-surface-2 py-4" open><summary class="faq-summary min-h-12 cursor-pointer rounded-lg font-bold">Чи безпечно оплачувати?</summary><p class="mt-2 text-sm text-muted">Так. Оплата проходить через захищені платіжні системи. Ми не зберігаємо дані карток і не передаємо їх третім особам.</p></details></li>
+        <li><details class="border-b border-surface-2 py-4"><summary class="faq-summary min-h-12 cursor-pointer rounded-lg font-bold">Як дитина отримає доступ?</summary><p class="mt-2 text-sm text-muted">Одразу після оплати ми надаємо повний доступ до платформи. Жодних складних реєстрацій.</p></details></li>
+        <li><details class="border-b border-surface-2 py-4"><summary class="faq-summary min-h-12 cursor-pointer rounded-lg font-bold">Чи відповідає програмі УЦОЯО?</summary><p class="mt-2 text-sm text-muted">Так. Усі завдання створені за офіційними вимогами НМТ. Формат повністю збігається з іспитом.</p></details></li>
+        <li><details class="border-b border-surface-2 py-4"><summary class="faq-summary min-h-12 cursor-pointer rounded-lg font-bold">Таймер знижки закінчився?</summary><p class="mt-2 text-sm text-muted">Нічого страшного. Пройди ще один мікротест, і знижка знову стане доступною.</p></details></li>
+        <li><details class="border-b border-surface-2 py-4"><summary class="faq-summary min-h-12 cursor-pointer rounded-lg font-bold">Залишилися питання?</summary><p class="mt-2 text-sm text-muted">Напиши нам у підтримку або заповни форму нижче.</p></details></li>
       </ul>
     </section>
 
@@ -572,19 +546,19 @@
         <p class="my-4 text-muted">Заповніть форму, відповімо протягом дня.</p>
         <ul class="flex flex-col gap-4">
           <li class="grid grid-cols-[40px_1fr] items-center gap-x-4">
-            <i class="fas fa-envelope row-span-2 grid size-10 place-items-center rounded-lg border border-surface-2 bg-surface text-brand" aria-hidden="true"></i>
+            <span class="row-span-2 grid size-10 place-items-center rounded-lg border border-surface-2 bg-surface text-brand" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-envelope"></use></svg></span>
             <small class="text-xs text-muted">Email</small>
-            <strong class="break-all"><a class="transition-colors hover:text-brand" href="mailto:hello@ukrmovych.ua">hello@ukrmovych.ua</a></strong>
+            <strong class="break-all"><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="mailto:hello@ukrmovych.ua">hello@ukrmovych.ua</a></strong>
           </li>
           <li class="grid grid-cols-[40px_1fr] items-center gap-x-4">
-            <i class="fas fa-robot row-span-2 grid size-10 place-items-center rounded-lg border border-surface-2 bg-surface text-brand" aria-hidden="true"></i>
+            <span class="row-span-2 grid size-10 place-items-center rounded-lg border border-surface-2 bg-surface text-brand" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-robot"></use></svg></span>
             <small class="text-xs text-muted">Bot</small>
-            <strong><a class="transition-colors hover:text-brand" href="pay.html">@ukrmovych_bot</a></strong>
+            <strong><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="pay.html">@ukrmovych_bot</a></strong>
           </li>
           <li class="grid grid-cols-[40px_1fr] items-center gap-x-4">
-            <i class="fas fa-hashtag row-span-2 grid size-10 place-items-center rounded-lg border border-surface-2 bg-surface text-brand" aria-hidden="true"></i>
+            <span class="row-span-2 grid size-10 place-items-center rounded-lg border border-surface-2 bg-surface text-brand" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hashtag"></use></svg></span>
             <small class="text-xs text-muted">Socials</small>
-            <strong><a class="transition-colors hover:text-brand" href="https://instagram.com/kozinuck?srtk=cGljMzk4OGxheHY5" target="_blank" rel="noopener noreferrer">Instagram</a>, <a class="transition-colors hover:text-brand" href="https://www.tiktok.com/@ukr_movych?_r=1&amp;_t=ZS-9AWTY7KfCmg" target="_blank" rel="noopener noreferrer">TikTok</a></strong>
+            <strong><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="https://instagram.com/kozinuck?srtk=cGljMzk4OGxheHY5" target="_blank" rel="noopener noreferrer">Instagram</a>, <a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="https://www.tiktok.com/@ukr_movych?_r=1&amp;_t=ZS-9AWTY7KfCmg" target="_blank" rel="noopener noreferrer">TikTok</a></strong>
           </li>
         </ul>
       </header>
@@ -592,17 +566,17 @@
       <form id="feedbackForm" class="grid grid-cols-1 gap-4 rounded-3xl border border-surface-2 bg-surface p-6 sm:grid-cols-2 sm:p-8" novalidate>
         <div class="flex flex-col gap-1.5">
           <label for="username" class="text-xs font-bold">Ім'я</label>
-          <input class="min-h-11 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="text" id="username" name="name" placeholder="Ваше ім'я" autocomplete="name" required aria-required="true" aria-invalid="false" aria-describedby="usernameError">
+          <input class="min-h-12 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="text" id="username" name="name" placeholder="Ваше ім'я" autocomplete="name" required aria-required="true" aria-invalid="false" aria-describedby="usernameError">
           <p id="usernameError" class="hidden text-xs text-red-400"></p>
         </div>
         <div class="flex flex-col gap-1.5">
           <label for="email" class="text-xs font-bold">Електронна пошта</label>
-          <input class="min-h-11 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="email" id="email" name="email" placeholder="user@gmail.com" autocomplete="email" required aria-required="true" aria-invalid="false" aria-describedby="emailError">
+          <input class="min-h-12 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="email" id="email" name="email" placeholder="user@gmail.com" autocomplete="email" required aria-required="true" aria-invalid="false" aria-describedby="emailError">
           <p id="emailError" class="hidden text-xs text-red-400"></p>
         </div>
         <div class="flex flex-col gap-1.5">
           <label for="phone" class="text-xs font-bold">Телефон</label>
-          <input class="min-h-11 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="tel" id="phone" name="phone" placeholder="+380501234567" autocomplete="tel" inputmode="tel" required aria-required="true" aria-invalid="false" aria-describedby="phoneError">
+          <input class="min-h-12 w-full rounded-lg border-2 border-surface-2 bg-ink p-3 text-sm font-normal text-white placeholder:text-muted focus:border-brand" type="tel" id="phone" name="phone" placeholder="+380501234567" autocomplete="tel" inputmode="tel" required aria-required="true" aria-invalid="false" aria-describedby="phoneError">
           <p id="phoneError" class="hidden text-xs text-red-400"></p>
         </div>
         <div class="flex flex-col gap-1.5 sm:col-span-2">
@@ -611,12 +585,12 @@
           <p id="messageError" class="hidden text-xs text-red-400"></p>
         </div>
         <div class="flex flex-col gap-1.5 sm:col-span-2">
-          <label for="agreement" class="flex min-h-11 items-center gap-2 text-sm text-muted">
+          <label for="agreement" class="flex min-h-12 items-center gap-2 text-sm text-muted">
             <input class="size-5 accent-brand" type="checkbox" id="agreement" name="agreement" required aria-required="true" aria-invalid="false" aria-describedby="agreementError"> Я приймаю умови обробки персональних даних
           </label>
           <p id="agreementError" class="hidden text-xs text-red-400"></p>
         </div>
-        <button id="submitBtn" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-brand px-7 py-4 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:bg-brand-pressed active:shadow-hard-sm sm:col-span-2" type="submit">Надіслати</button>
+        <button id="submitBtn" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-brand px-7 py-4 font-bold text-ink shadow-hard transition hover:bg-brand-hover active:translate-x-0.5 active:translate-y-0.5 active:bg-brand-pressed active:shadow-hard-sm sm:col-span-2" type="submit">Надіслати</button>
       </form>
     </section>
   </main>
@@ -624,53 +598,54 @@
   <!-- ===================== FOOTER (1 → 2 → 4 колонки) ===================== -->
   <footer class="gutter-x grid grid-cols-1 items-start gap-8 border-t border-surface-2 bg-ink pb-8 pt-12 md:grid-cols-2 lg:grid-cols-4 lg:pt-16">
     <section aria-label="Про UkrMovych" class="flex flex-col gap-4">
-      <a class="flex items-center gap-2 text-xl font-bold" href="#top" aria-label="UkrMovych — на початок">
-        <img src="assets/images/logo.png" alt="" width="32" height="32" class="size-8" loading="lazy">
+      <a class="flex min-h-12 items-center gap-2 text-xl font-bold" href="#top" aria-label="UkrMovych — на початок">
+        <img src="assets/images/logo-96.webp" alt="" width="32" height="32" class="size-8" loading="lazy">
         <span>Ukr<span class="text-brand">Movych</span></span>
       </a>
       <p class="max-w-[32ch] text-sm text-muted">Розумний тренажер для підготовки до НМТ з української мови: 20 секунд щодня — і +1 бал.</p>
       <ul class="flex gap-2">
-        <li><a class="grid size-11 place-items-center rounded-full border border-surface-2 text-muted transition-colors hover:border-brand hover:text-brand" href="https://instagram.com/kozinuck?srtk=cGljMzk4OGxheHY5" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
-        <li><a class="grid size-11 place-items-center rounded-full border border-surface-2 text-muted transition-colors hover:border-brand hover:text-brand" href="https://www.tiktok.com/@ukr_movych?_r=1&amp;_t=ZS-9AWTY7KfCmg" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
+        <li><a class="grid size-12 place-items-center rounded-full border border-surface-2 text-muted transition-colors hover:border-brand hover:text-brand" href="https://instagram.com/kozinuck?srtk=cGljMzk4OGxheHY5" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg></a></li>
+        <li><a class="grid size-12 place-items-center rounded-full border border-surface-2 text-muted transition-colors hover:border-brand hover:text-brand" href="https://www.tiktok.com/@ukr_movych?_r=1&amp;_t=ZS-9AWTY7KfCmg" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tiktok"></use></svg></a></li>
       </ul>
     </section>
 
     <nav aria-label="Навігація у футері">
       <h2 class="mb-4 text-sm font-bold">Навігація</h2>
-      <ul class="flex flex-col gap-2 text-sm text-muted">
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="#reviews">Результати</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="#how">Як це працює</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="#trainer">Тренажери</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="#calculator">Калькулятор</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="#video">Відео</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="#gallery">Галерея</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="#faq">FAQ</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="#contact">Контакти</a></li>
+      <ul class="flex flex-col text-sm text-muted">
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="#reviews">Результати</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="#how">Як це працює</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="#trainer">Тренажери</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="#calculator">Калькулятор</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="#video">Відео</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="#gallery">Галерея</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="#faq">FAQ</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="#contact">Контакти</a></li>
       </ul>
     </nav>
 
     <nav aria-label="Продукт">
       <h2 class="mb-4 text-sm font-bold">Продукт</h2>
-      <ul class="flex flex-col gap-2 text-sm text-muted">
-        <li><a class="inline-block py-1 text-brand transition-colors hover:text-brand-hover" href="#trainer">Спробувати безкоштовно</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="oferta.html">Публічна оферта</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="privacy.html">Політика конфіденційності</a></li>
+      <ul class="flex flex-col text-sm text-muted">
+        <li><a class="inline-flex min-h-12 items-center text-brand transition-colors hover:text-brand-hover" href="#trainer">Спробувати безкоштовно</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="qr-generator.html">QR-генератор</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="oferta.html">Публічна оферта</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="privacy.html">Політика конфіденційності</a></li>
       </ul>
     </nav>
 
     <form class="flex flex-col gap-2" data-mail-form="subscribe" novalidate>
       <h2 class="mb-2 text-sm font-bold">Тренуйся без нудної теорії</h2>
       <label class="sr-only" for="sub-email">Ваш email</label>
-      <input id="sub-email" class="min-h-11 rounded-lg border border-surface-2 bg-surface p-3 text-white placeholder:text-muted focus:border-brand" type="email" name="email" placeholder="Ваш email" autocomplete="email" required aria-invalid="false" aria-describedby="sub-status">
-      <button class="inline-flex min-h-11 items-center justify-center rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white transition hover:border-brand active:scale-95 disabled:opacity-60" type="submit">Підписатись</button>
+      <input id="sub-email" class="min-h-12 rounded-lg border border-surface-2 bg-surface p-3 text-white placeholder:text-muted focus:border-brand" type="email" name="email" placeholder="Ваш email" autocomplete="email" required aria-invalid="false" aria-describedby="sub-status">
+      <button class="inline-flex min-h-12 items-center justify-center rounded-2xl border-2 border-black bg-ink px-5 py-3 font-bold text-white transition hover:border-brand active:scale-95 disabled:opacity-60" type="submit">Підписатись</button>
       <p id="sub-status" class="min-h-5 text-xs" role="status" aria-live="polite"></p>
     </form>
 
     <div class="flex flex-col gap-4 border-t border-surface-2 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between md:col-span-2 lg:col-span-4">
       <p>© 2026 UkrMovych. Всі права захищені.</p>
       <ul class="flex gap-4">
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="privacy.html">Політика</a></li>
-        <li><a class="inline-block py-1 transition-colors hover:text-brand" href="oferta.html">Оферта</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="privacy.html">Політика</a></li>
+        <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="oferta.html">Оферта</a></li>
       </ul>
     </div>
   </footer>
@@ -678,172 +653,23 @@
   <!-- Модальне вікно успішного (імітованого) надсилання форми -->
   <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
     <div class="w-full max-w-md rounded-3xl border border-surface-2 bg-surface p-6 text-center sm:p-8">
-      <i class="fas fa-circle-check text-5xl text-brand" aria-hidden="true"></i>
+      <svg class="icon text-5xl text-brand" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg>
       <h2 id="modalTitle" class="mt-4 text-2xl font-black">Дякуємо!</h2>
       <p id="modalText" class="mt-2 text-muted">Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання.</p>
-      <button id="closeModalBtn" type="button" class="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-brand px-7 py-3 font-bold text-ink transition hover:bg-brand-hover">Закрити</button>
+      <button id="closeModalBtn" type="button" class="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-brand px-7 py-3 font-bold text-ink transition hover:bg-brand-hover">Закрити</button>
     </div>
   </div>
 
-  <!-- ЛР №10: JS плагінів (CDN) — в кінці <body>, щоб не блокувати рендеринг -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Усі скрипти з defer: не блокують парсинг HTML, виконуються по порядку після побудови DOM -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="assets/js/plugins.js" defer></script>
   <script src="assets/js/validation.js" defer></script>
   <script src="assets/js/widget.js" defer></script>
   <script src="assets/js/interactions.js" defer></script>
   <script src="assets/js/qr.js" defer></script>
-  <script>
-    /* Мобільне меню: перемикаємо hidden/flex та aria-атрибути */
-    (function () {
-      var btn = document.getElementById("menu-toggle");
-      var menu = document.getElementById("menu");
-      var icon = btn.querySelector("i");
-
-      function setOpen(open) {
-        menu.classList.toggle("hidden", !open);
-        menu.classList.toggle("flex", open);
-        btn.setAttribute("aria-expanded", String(open));
-        btn.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
-        icon.className = open ? "fas fa-xmark" : "fas fa-bars";
-      }
-
-      btn.addEventListener("click", function () {
-        setOpen(btn.getAttribute("aria-expanded") !== "true");
-      });
-      menu.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () { setOpen(false); });
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
-          setOpen(false);
-          btn.focus();
-        }
-      });
-    })();
-
-    /* Таймер знижки: зворотний відлік 14:59 */
-    (function () {
-      var timer = document.querySelector("#pricing time");
-      var display = timer && timer.querySelector("[data-countdown]");
-      if (!timer || !display) return;
-
-      var deadline = Date.now() + (14 * 60 + 59) * 1000;
-      var intervalId;
-
-      function updateTimer() {
-        var remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-        var minutes = Math.floor(remaining / 60);
-        var seconds = remaining % 60;
-        display.textContent = String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
-        timer.setAttribute("datetime", "PT" + minutes + "M" + seconds + "S");
-        if (remaining === 0) window.clearInterval(intervalId);
-      }
-
-      intervalId = window.setInterval(updateTimer, 250);
-      updateTimer();
-
-      /* Після відповіді в міні-тренажері знижка знову доступна (див. FAQ) */
-      window.addEventListener("ukrmovych:answered", function () {
-        if (Date.now() < deadline) return;
-        deadline = Date.now() + (14 * 60 + 59) * 1000;
-        window.clearInterval(intervalId);
-        intervalId = window.setInterval(updateTimer, 250);
-        updateTimer();
-      });
-    })();
-
-    /* Інформер №1: годинник за київським часом */
-    (function () {
-      var clock = document.getElementById("kyiv-time");
-      if (!clock) return;
-
-      var formatter = new Intl.DateTimeFormat("uk-UA", {
-        timeZone: "Europe/Kyiv",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hourCycle: "h23"
-      });
-
-      function updateKyivTime() {
-        var now = new Date();
-        clock.textContent = formatter.format(now);
-        clock.setAttribute("datetime", now.toISOString());
-      }
-
-      updateKyivTime();
-      window.setInterval(updateKyivTime, 1000);
-    })();
-
-    /* Інформер №2: погода у Києві зі стороннього сервісу Open-Meteo (без API-ключа) */
-    (function () {
-      var temp = document.getElementById("weather-temp");
-      var info = document.getElementById("weather-details");
-      if (!temp || !info) return;
-
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=50.45&longitude=30.52" +
-        "&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Europe%2FKyiv";
-
-      fetch(url)
-        .then(function (response) {
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          return response.json();
-        })
-        .then(function (data) {
-          var c = data.current;
-          temp.textContent = Math.round(c.temperature_2m) + "°C";
-          info.textContent = "Вологість: " + c.relative_humidity_2m + "% • Вітер: " + Math.round(c.wind_speed_10m) + " км/год";
-        })
-        .catch(function () {
-          temp.textContent = "—";
-          info.textContent = "Не вдалося завантажити погоду. Спробуйте оновити сторінку.";
-        });
-    })();
-  </script>
-  <script>
-    /* Флешкартки: переворот кліком по кнопці або по картці; прихована грань недоступна для Tab і екранних рідерів */
-    (function () {
-      var cards = document.querySelectorAll("[data-flipcard]");
-      cards.forEach(function (card) {
-        var front = card.querySelector('[data-face="front"]');
-        var back = card.querySelector('[data-face="back"]');
-        if (!front || !back) return;
-
-        function sync() {
-          var flipped = card.classList.contains("is-flipped");
-          front.inert = flipped;
-          back.inert = !flipped;
-        }
-        function toggle(focusSelector) {
-          card.classList.toggle("is-flipped");
-          sync();
-          var target = card.querySelector(focusSelector);
-          if (target) target.focus({ preventScroll: true });
-        }
-        sync();
-
-        card.addEventListener("click", function (event) {
-          var flipBtn = event.target.closest("[data-flip]");
-          if (flipBtn) {
-            toggle(card.classList.contains("is-flipped") ? '[data-face="front"] [data-flip]' : '[data-face="back"] [data-flip]');
-            return;
-          }
-          if (event.target.closest("a, button")) return;
-          toggle('[data-face="' + (card.classList.contains("is-flipped") ? "back" : "front") + '"] [data-flip]');
-        });
-      });
-
-      /* «Потренувати…» на звороті картки одразу вмикає потрібну тему тренажера */
-      document.querySelectorAll("[data-topic-link]").forEach(function (link) {
-        link.addEventListener("click", function () {
-          var chip = document.querySelector('[data-topic="' + link.dataset.topicLink + '"]');
-          if (chip) chip.click();
-        });
-      });
-    })();
-  </script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

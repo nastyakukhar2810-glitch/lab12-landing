@@ -4,49 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Публічна оферта — UkrMovych</title>
-  <link rel="icon" href="assets/images/logo.png" type="image/png">
+  <link rel="icon" href="assets/images/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#12181E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: { DEFAULT: '#FF7A00', hover: '#FF9533', pressed: '#D66600' },
-            ink: '#12181E',
-            surface: { DEFAULT: '#1C242D', 2: '#252F3A' },
-            muted: '#94A3B8',
-            focus: '#3B82F6',
-            success: '#00C853'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          },
-          fontSize: {
-            display: ['clamp(2.5rem, 6.5vw, 4.5rem)', { lineHeight: '1.1' }],
-            h2: ['clamp(1.75rem, 4vw, 2.5rem)', { lineHeight: '1.15' }]
-          },
-          boxShadow: {
-            hard: '4px 4px 0 #000',
-            'hard-lg': '6px 6px 0 #000',
-            'hard-sm': '2px 2px 0 #000'
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/tailwind.css">
   <link rel="stylesheet" href="custom-styles.css">
 </head>
 <body class="bg-ink font-sans text-base leading-normal text-white antialiased">
+  <!-- icons:start --><svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true" focusable="false"><symbol id="i-arrow-left" viewBox="0 0 448 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></symbol></svg><!-- icons:end -->
   <header class="gutter-x flex items-center justify-between gap-4 border-b border-surface-2 bg-ink py-3">
-    <a class="flex items-center gap-2 rounded-lg text-xl font-bold" href="index.html" aria-label="UkrMovych — на головну">
-      <img src="assets/images/logo.png" alt="" width="40" height="40" class="size-10">
+    <a class="flex min-h-12 items-center gap-2 rounded-lg text-xl font-bold" href="index.html" aria-label="UkrMovych — на головну">
+      <img src="assets/images/logo-96.webp" alt="" width="40" height="40" class="size-10">
       <span>Ukr<span class="text-brand">Movych</span></span>
     </a>
-    <a class="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold transition-colors hover:text-brand" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> На головну</a>
+    <a class="inline-flex min-h-12 items-center gap-2 rounded-lg text-sm font-semibold transition-colors hover:text-brand" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg> На головну</a>
   </header>
   <main class="gutter-x py-12 lg:py-16">
     <article class="mx-auto max-w-3xl" aria-labelledby="page-title">
@@ -80,7 +55,7 @@
   </main>
   <footer class="gutter-x flex flex-wrap items-center justify-between gap-4 border-t border-surface-2 py-6 text-xs text-muted">
     <p>© 2026 UkrMovych. Всі права захищені.</p>
-    <a class="inline-flex min-h-11 items-center transition-colors hover:text-brand" href="privacy.html">Політика конфіденційності</a>
+    <a class="inline-flex min-h-12 items-center transition-colors hover:text-brand" href="privacy.html">Політика конфіденційності</a>
   </footer>
 </body>
 </html>
