@@ -1,0 +1,5 @@
+# Налаштування Netlify. Заголовки безпеки та кешу — у файлі _headers (його підхоплює і деплой
+# через GitHub Actions, де репозиторій не клонується, і підключення репозиторію до Netlify).
+[build]
+  command = "node scripts/prepare-dist.mjs"
+  publish = "dist"
