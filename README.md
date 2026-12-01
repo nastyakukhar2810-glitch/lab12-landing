@@ -1,57 +1,75 @@
-# UkrMovych — лендинг (ЛР №11)
+# UkrMovych — лендинг (ЛР №12: аудит, оптимізація, CI/CD)
 
-Лендинг тренажера української мови **UkrMovych** («+1 бал на НМТ за 20 секунд щодня») з інтегрованими динамічними медіакомпонентами.
+Лендинг тренажера української мови **UkrMovych** («+1 бал на НМТ за 20 секунд щодня»). Це продовження ЛР №9–11: у ЛР №12 сайт пройшов аудит Lighthouse, отримав оптимізацію продуктивності, доступності та SEO, QR-генератор і автоматичний деплой на Netlify через GitHub Actions.
 
-## JS-бібліотеки (через CDN, Vanilla JS)
+Детальний опис змін, таблиця «проблема → рішення», приклади промптів і чекліст — у [`docs/lab12-notes.md`](docs/lab12-notes.md).
 
-| Бібліотека | Де використано | Налаштування |
-|---|---|---|
-| Swiper.js v11 | слайдер відгуків (6 слайдів): автоплей, стрілки, пагінація, брейкпоінти 1/2/3 слайди | `assets/js/plugins.js` |
-| Fancybox v5 | галерея з 6 екранів тренажера (єдиний альбом `data-fancybox`), ефект fade, зум | `assets/js/plugins.js` |
-| Typed.js | ефект друку тексту в Hero-секції | `assets/js/plugins.js` |
+## Що нового в ЛР №12
 
-Стилі плагінів підключені в `<head>`, скрипти — перед `</body>`, ініціалізація обгорнута в `DOMContentLoaded`.
-
-## ЛР №11: інтерактивний віджет і Edge Cases
-
-Секція `#calculator` — калькулятор прогнозу балу НМТ (`assets/js/widget.js`): поточний бал, днів до іспиту, слабка тема, хвилини на день та три додаткові опції. Результат перераховується миттєво (`input` / `change`).
-
-Захист від Edge Cases на трьох рівнях: HTML5 (`type`, `min`, `max`, `step`, `required`), JS-валідація (порожнє поле, текст, 0, від'ємні, надвеликі, дробові значення, підміна `select`, відсутні DOM-елементи) і безпечний вивід лише через `textContent`. Код ізольований в IIFE, на сторінці можливі кілька екземплярів віджета.
-
-`assets/js/interactions.js` — міні-тренажер у секції «Тренажер» (теми й відповіді клікаються) і форма підписки з валідацією.
-
-Флешкартки (3D-переворот) — секція `#how`. Окремі сторінки: `oferta.html` (публічна оферта) і `privacy.html` (політика конфіденційності).
-
-### Оплата: сторінка `pay.html`
-
-Усі кнопки оплати («Забрати доступ», «Почати навчання», «Почати в боті», контакт бота) та QR-код ведуть на `pay.html`. Клієнт вказує ім’я, e-mail і телефон (валідація: HTML5 + JS у `assets/js/pay.js`, вивід через `textContent`, захист від подвійного натискання), погоджується з офертою й переходить на захищену сторінку monobank (`MONOBANK_URL` у `pay.js`). QR малює `assets/js/qr.js` (qrcodejs, CDN) і завжди містить адресу `pay.html` опублікованого сайту. Щоб дані клієнта надходили власнику, впишіть адресу сервісу форм у `data-endpoint` форми `#pay-form`; поки він порожній, дані лишаються лише в `sessionStorage` браузера.
+- **Tailwind CSS v4 збирається заздалегідь** (`src/input.css` → `assets/css/tailwind.css`) замість `cdn.tailwindcss.com`.
+- **Font Awesome → інлайн SVG-іконки** (`src/icons.json` → `scripts/inline-icons.mjs`).
+- **WebP-зображення** потрібних розмірів, `width`/`height` на всіх `<img>`, `defer` для скриптів, неблокувальні шрифти та CSS плагінів.
+- **Доступність:** контраст ≥ 4,5:1, цілі дотику ≥ 48 px, коректні `role`/`aria-*`, унікальні `id`.
+- **SEO / Best Practices:** Open Graph, `theme-color`, `robots.txt`, заголовки безпеки та кешу (`_headers`), YouTube без cookies.
+- **QR-генератор** — [`qr-generator.html`](qr-generator.html): кольори, рівень корекції L/M/Q/H, розмір, копіювання посилання/зображення, завантаження PNG, історія, адреса текстом поруч із кодом.
+- **CI/CD:** [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) — перевірка → збірка → деплой на Netlify.
 
 ## Технології
 
-HTML5, Tailwind CSS (CDN), `custom-styles.css`, Font Awesome, Google Fonts (Inter), Git, GitHub, Vercel/Netlify.
+HTML5, Tailwind CSS v4 (локальна збірка), `custom-styles.css`, vanilla JS, Swiper / Fancybox / Typed.js / qrcodejs (CDN), Git, GitHub Actions, Netlify.
 
 ## Структура
 
 ```
-lab11-landing/
-├── index.html
-├── pay.html
-├── oferta.html
-├── privacy.html
-├── custom-styles.css
+lab12-landing/
+├── index.html · pay.html · oferta.html · privacy.html · qr-generator.html
+├── custom-styles.css          токени, флешкартки, іконки, стани тренажера
+├── _headers · netlify.toml    заголовки безпеки/кешу, налаштування Netlify
+├── robots.txt
+├── src/
+│   ├── input.css              вхід Tailwind: @theme з токенами дизайну
+│   └── icons.json             бібліотека SVG-іконок (Font Awesome 6 Free)
 ├── assets/
-│   ├── images/    hero.png, logo.png
-│   ├── icons/     icon-*.png
-│   ├── gallery/   шість екранів тренажера (+ thumbs/ — мініатюри)
-│   └── js/        plugins.js (ЛР №10), validation.js (ЛР №9), widget.js + interactions.js (ЛР №11), pay.js, qr.js
-└── README.md
+│   ├── css/tailwind.css       зібраний і мініфікований Tailwind (комітиться)
+│   ├── images/ icons/ gallery/   WebP + favicon
+│   └── js/                    plugins · validation · widget · interactions · qr · main · qr-generator · pay
+├── scripts/
+│   ├── check.mjs              перевірки для CI
+│   ├── prepare-dist.mjs       збирає dist/ для хостингу
+│   ├── inline-icons.mjs       вставляє SVG-спрайт у сторінки
+│   ├── set-site-url.mjs       canonical, og:url, sitemap.xml після деплою
+│   ├── build-sprite.cjs       (разово) наповнює src/icons.json з react-icons
+│   └── optimize-images.cjs    (разово) PNG/JPG → WebP через sharp
+├── .github/workflows/deploy.yml
+└── docs/lab12-notes.md
 ```
 
-## Запуск локально
+## Локальний запуск
 
-Відкрити папку у VS Code → Live Server → `index.html`.
+```bash
+npm install            # потрібен лише для перезбирання CSS
+npm start              # або VS Code → Live Server → index.html
+```
+
+Змінили класи Tailwind у HTML/JS? Перезберіть CSS: `npm run build:css` (або `npm run watch:css` під час роботи). Змінили набір іконок — `node scripts/inline-icons.mjs`.
+
+Перевірки як у CI: `npm run ci` (перевірка + збірка `dist/`).
+
+## Деплой: GitHub Actions → Netlify
+
+1. Створіть порожній репозиторій на GitHub, потім:
+   ```bash
+   git remote add origin https://github.com/<користувач>/<репозиторій>.git
+   git push -u origin main
+   git push -u origin lab12/audit-optimization
+   ```
+2. **Netlify:** Add new site → *Deploy manually* (перетягніть будь-яку папку з `index.html`, щоб створився сайт) — або `npx netlify-cli sites:create`. Не підключайте репозиторій у Netlify, щоб деплой робив лише Actions.
+3. Скопіюйте **Site ID** (Site configuration → Site details) і створіть **Personal access token** (User settings → Applications).
+4. GitHub → Settings → Secrets and variables → Actions → New repository secret: `NETLIFY_AUTH_TOKEN` і `NETLIFY_SITE_ID`.
+5. На GitHub відкрийте Pull Request `lab12/audit-optimization → main`, дочекайтесь зеленого `check`, змерджте — після злиття у `main` запуститься `deploy`. Зелений запуск у вкладці **Actions** — скриншот для звіту.
+6. Коли з’явиться адреса сайту: `node scripts/set-site-url.mjs https://ваш-сайт.netlify.app`, потім commit + push.
 
 ## Демо
 
 - GitHub: _посилання на репозиторій_
-- Live Demo: _посилання Vercel / Netlify_
+- Live Demo: _посилання Netlify_
