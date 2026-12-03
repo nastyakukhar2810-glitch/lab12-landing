@@ -1,0 +1,3 @@
+# У .github/workflows/deploy.yml, job "check", ПЕРЕД кроком «Збірка dist/» додай:
+      - name: Валідація HTML (html-validate)
+        run: npx --yes html-validate@9 "*.html"
